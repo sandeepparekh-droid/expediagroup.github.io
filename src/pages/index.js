@@ -14,14 +14,15 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import HeroBanner from "../components/HeroBanner";
-import HeroBanner3d from '../components/3d/HeroBanner3d';
 import repositoriesData from '@site/static/repos.json';
 import Repositories from "../components/Repositories";
 import Social from "../components/Social";
+
+const HeroBanner3d = lazy(() => import('../components/3d/HeroBanner3d'));
 
 function Home() {
   const context = useDocusaurusContext();
@@ -32,7 +33,9 @@ function Home() {
       title={siteConfig.title}
       description={siteConfig.tagline}>
         {heroConfig.hero3d.enabled
-            ? <HeroBanner3d title={heroConfig.hero3d.title} subtitle={heroConfig.hero3d.subtitle}/>
+            ? <Suspense fallback={<div style={{ width: '100%', height: '300px' }} />}>
+                <HeroBanner3d title={heroConfig.hero3d.title} subtitle={heroConfig.hero3d.subtitle}/>
+              </Suspense>
             : <HeroBanner title={heroConfig.hero2d.title} subtitle={heroConfig.hero2d.subtitle} imageUrl={heroConfig.hero2d.imageUrl}/>
         }
         <main>
